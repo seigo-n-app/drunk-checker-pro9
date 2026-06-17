@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AI顔面酔っ払いチェッカー PRO 修正版 VS1枚画像解析バグ修正</title>
+    <title>AI顔面酔っ払いチェッカー PRO 完成版 (バグ修正＆UI一新＆VSロジック修正)</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Serif+JP:wght@400;900&display=swap" rel="stylesheet">
     <style>
         /* 全体：重厚なアンティーク背景（image_7.pngを意識）とモノクロimage_7のカラーパレット */
@@ -228,7 +228,7 @@
             display: block; 
             cursor: pointer; 
             animation: pulse antiquePulse 2s infinite, shimmer 3s infinite linear; 
-            font-family: 'Cinzel', serif; /* アンティークserif */
+            font-family: 'Cinzel', serif; /* タイトルと同じアンティークserif */
             text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
             border: 2px solid transparent;
         }
@@ -386,7 +386,7 @@
             transition: all 0.3s; 
             text-align: center; 
             margin-top: 15px; 
-            font-family: 'Cinzel', serif; /* アンティークserif */
+            font-family: 'Cinzel', serif; /* タイトルと同じアンティークserif */
             text-shadow: 0 0 10px rgba(255, 45, 135, 0.4); /* ピンクのネオン風 */
             z-index: 1; 
             position: relative;
@@ -406,8 +406,8 @@
 </head>
 <body>
 
-    <h1>📸 AI顔面酔っ払いチェッカー</h1>
-    <div class="subtitle">飲酒前後の複合顔画像解析(Color+Expression)</div>
+    <h1>📸 AI顔面酔っ払いチェッカー PRO</h1>
+    <div class="subtitle">飲酒前後の複合顔画像解析(Color+Expression) 完成版</div>
 
     <div class="mode-selector">
         <button id="btn-mode1" class="mode-btn active">1人で診断</button>
@@ -678,7 +678,7 @@
                 return metrics;
             }
 
-            // VSモード用の単純カラー分析アルゴリズム (1枚画像、2人サンプリング) verbatim
+            // 【修正】VSモード用の単純カラー分析アルゴリズム (1枚画像、2人サンプリング) verbatim
             function analyzeSkinMetricsVS(img, xOffset, yOffset, width, height) {
                 const canvas = document.getElementById('hidden-canvas');
                 const ctx = canvas.getContext('2d');
