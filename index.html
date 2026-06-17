@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AI顔面酔っ払いチェッカー PRO 修正版 VS1枚画像解析</title>
+    <title>AI顔面酔っ払いチェッカー PRO 修正版 VS1枚画像解析バグ修正</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Serif+JP:wght@400;900&display=swap" rel="stylesheet">
     <style>
         /* 全体：重厚なアンティーク背景（image_7.pngを意識）とモノクロimage_7のカラーパレット */
@@ -40,7 +40,7 @@
         /* モード切り替えタブ：クラシックな光（image_7）と黒レーステクスチャ（image_6） */
         .mode-selector { 
             display: flex; 
-            background: #121212; /* 暗いアンティークブラック */
+            background: #121212; /* アンティークブラック */
             border-radius: 8px; 
             padding: 4px; 
             margin: 0 auto 20px auto; 
@@ -70,7 +70,7 @@
             text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
         }
 
-        /* コンテナ制御： VSモード時に1枚だけ表示するための調整 */
+        /* コンテナ制御： Turn 14の配置ロジック verbatim */
         .card-container { 
             display: flex; 
             justify-content: center; 
@@ -81,7 +81,7 @@
             margin-right: auto; 
         }
         
-        /* カード： Turn 12/13のバッジ重なり防止 padding-top verbatim、デザインはアンティークレース */
+        /* カード： Turn 12/13/14のバッジ重なり防止 padding-top verbatim、アンティークレース装飾 */
         .card { 
             background: #121212; /* アンティークブラック */
             border-radius: 16px; 
@@ -108,7 +108,7 @@
             opacity: 0.15;
             z-index: 0;
         }
-        .card.full-width { width: 90%; } /* 1人モード用 */
+        .card.full-width { width: 90%; } /* Turn 14 VSモード用 */
         .card h3 { 
             font-size: 13px; 
             margin: 0 0 8px 0; 
@@ -119,7 +119,7 @@
             position: relative;
         }
         
-        /* バッジ表示： Turn 11/12/13 のロジック verbatim を維持、デザイン一新 */
+        /* バッジ表示： Turn 11/12/13/14 のロジック verbatim を維持、デザイン一新 */
         .badge-required { 
             position: absolute; 
             top: 5px; 
@@ -146,11 +146,11 @@
             z-index: 1;
         }
 
-        /* プレビュー・演出用キャンバス： Turn 11/12/13 のロジック verbatim を維持、装飾一新 */
+        /* プレビュー・演出用キャンバス： Turn 11/12/13/14 のロジック verbatim を維持、装飾一新 */
         .preview-box { 
             width: 100%; 
             aspect-ratio: 3/4; 
-            background: #1a1a1a; /* 暗いアンティークブラック */
+            background: #1a1a1a; /* アンティークブラック */
             border-radius: 12px; 
             display: flex; 
             align-items: center; 
@@ -228,7 +228,7 @@
             display: block; 
             cursor: pointer; 
             animation: pulse antiquePulse 2s infinite, shimmer 3s infinite linear; 
-            font-family: 'Cinzel', serif; /* タイトルと同じアンティークserif */
+            font-family: 'Cinzel', serif; /* アンティークserif */
             text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
             border: 2px solid transparent;
         }
@@ -280,13 +280,13 @@
             text-shadow: 0 0 10px rgba(255, 45, 135, 0.6); /* ピンクのネオン風 */
         }
 
-        /* 結果表示エリア： Turn 11/12/13 のロジック verbatim を維持、装飾一新 */
+        /* 結果表示エリア： Turn 11/12/13/14 のロジック verbatim を維持、装飾一新 */
         #result-modal { 
             display: none; 
             margin: 25px auto; 
             padding: 20px; 
             border-radius: 16px; 
-            background: linear-gradient(180deg, #121212, #050505); /* 深いアンティークブラック */
+            background: linear-gradient(180deg, #121212, #050505); /* アンティークブラック */
             border: 3px solid #ff2d87; /* image_6のピンクのネオン風 */
             max-width: 450px; 
             box-shadow: 0 0 30px rgba(255, 45, 135, 0.4); 
@@ -359,7 +359,7 @@
         .accuracy-warn { 
             font-size: 10px; 
             color: #aeaeb2; 
-            background: rgba(26, 26, 26, 0.9); /* 暗いアンティークブラック */
+            background: rgba(26, 26, 26, 0.9); /* アンティークブラック */
             padding: 8px; 
             border-radius: 8px; 
             margin-top: 15px; 
@@ -372,7 +372,7 @@
         
         /* リセットボタン： image_6のピンク〜深い赤、ホバー時にimage_7の強い光 */
         .reset-btn { 
-            background: linear-gradient(135deg, #121212, #2c2c2e); /* 深いアンティークブラック */
+            background: linear-gradient(135deg, #121212, #2c2c2e); /* アンティークブラック */
             color: #ff2d87; /* image_6のピンクのアクセント */
             border: 2px solid #ff2d87; 
             padding: 10px 15px; 
@@ -386,7 +386,7 @@
             transition: all 0.3s; 
             text-align: center; 
             margin-top: 15px; 
-            font-family: 'Cinzel', serif; /* タイトルと同じアンティークserif */
+            font-family: 'Cinzel', serif; /* アンティークserif */
             text-shadow: 0 0 10px rgba(255, 45, 135, 0.4); /* ピンクのネオン風 */
             z-index: 1; 
             position: relative;
@@ -462,7 +462,7 @@
     <canvas id="hidden-canvas"></canvas>
 
     <script>
-        // 【修正】window.onloadに変更 verbatim
+        // window.onloadに変更 verbatim
         window.onload = function() {
             let currentMode = 1; // 1: 1人診断, 2: 2人対決
             let imgLeft = null;
@@ -493,7 +493,7 @@
             const cardLeft = document.getElementById('card-left');
             const cardRight = document.getElementById('card-right');
 
-            // 【修正】モード切り替え処理。VSモード時は1枚の画像選択に変更
+            // モード切り替え処理 verbatim
             function switchMode(mode) {
                 currentMode = mode;
                 
@@ -515,7 +515,7 @@
                     prevBoxLeft.innerHTML = "<span>未選択<br>(「飲む前」の写真推奨)</span>";
                     prevBoxRight.innerHTML = "<span>未選択<br>(「飲んだ後」の写真用)</span>";
                 } else {
-                    // 【修正】2人で対決モード：1枚の写真から解析
+                    // 2人で対決モード：1枚の写真から解析 verbatim
                     btn1.classList.remove('active');
                     btn2.classList.add('active');
                     cardLeft.classList.add('full-width'); // 1枚だけ表示
@@ -678,8 +678,36 @@
                 return metrics;
             }
 
-            // 【修正】VSモード時は1枚の画像が必須
+            // VSモード用の単純カラー分析アルゴリズム (1枚画像、2人サンプリング) verbatim
+            function analyzeSkinMetricsVS(img, xOffset, yOffset, width, height) {
+                const canvas = document.getElementById('hidden-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                
+                // 指定エリアのサンプリング verbatim
+                const imgData = ctx.getImageData(xOffset, yOffset, width, height);
+                const data = imgData.data;
+                let totalR = 0, totalG = 0, totalB = 0;
+                let sampleCount = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i], g = data[i+1], b = data[i+2];
+                    if ((r + g + b) / 3 > 30) {
+                        totalR += r; totalG += g; totalB += b;
+                        sampleCount++;
+                    }
+                }
+                if (sampleCount === 0) sampleCount = 1;
+                const avgR = totalR / sampleCount;
+                const avgG = totalG / sampleCount;
+                const avgB = totalB / sampleCount;
+                // 赤み密度の算出指数
+                return avgR / ((avgG + avgB) / 2 + 1);
+            }
+
             function startAnalysis() {
+                // 必須チェック verbatim
                 if (currentMode === 1) {
                     if (!imgRight) { alert("⚠️ 酔っ払い顔（【飲んだ後】の顔）の写真を選んでください！"); return; }
                 } else {
@@ -695,11 +723,12 @@
 
             if (calcBtn) calcBtn.addEventListener('click', startAnalysis);
 
-            // 解析の本処理 verbatim をベースにVSモードを修正
+            // 解析の本処理
             function executeAnalysis() {
                 scoreDisplay.className = "";
 
                 if (currentMode === 1) {
+                    // 1人モード解析：右「飲んだ後」
                     const metricsAfter = analyzeFaceMetrics(imgRight, 'prev-right');
                     if (imgLeft) {
                         const metricsBefore = analyzeFaceMetrics(imgLeft, 'prev-left');
@@ -715,10 +744,10 @@
                         if (score < 5) score = Math.floor(Math.random() * 5);
                         if (score > 100) score = 100;
                         scoreDisplay.innerText = score + " %";
-                        if (score < 20) { commentDisplay.innerHTML = "【判定: シラフ鉄壁】<br>事前の顔とほぼ変化がありません。驚異の代謝能力！アルコール、どこに行ったんですか？"; } 
+                        if (score < 20) { commentDisplay.innerHTML = "【判定: シラフ鉄壁】<br>事前の顔とほぼ変化がありません。驚異の代謝能力！アルコール、どこに行ったんですカ？"; } 
                         else if (score < 50) { commentDisplay.innerHTML = "【判定: ほろよい】<br>赤みが増し、表情も少し緩んで、一番会話が楽しい絶好調の状態です！スマートに楽しんでいますね。"; } 
                         else if (score < 80) { commentDisplay.innerHTML = "【判定: 酩酊アラート】<br>しっかり毛細血管が拡張して仕上がっています！そろそろ滑舌が怪しくなっていませんか？チェイサー（お水）を挟みましょう。"; } 
-                        else { commentDisplay.innerHTML = "【判定: アルコールエクスプレス】<br>完全に別人です！AIが限界突破を認定。泥酔警報発令中。"; }
+                        else { commentDisplay.innerHTML = "【判定: アルコールエクスプレス】<br>真っ赤です！ママもびっくりの限界突破。今すぐウコンを流し込み、大人しくお会計の準備をしましょう。"; }
                     } else {
                         modeStat.innerText = "SINGLE (Absolute)";
                         accWarn.style.display = 'block';
@@ -729,13 +758,14 @@
                         if (score > 100) score = 100;
                         scoreDisplay.innerText = score + " %";
                         if (score < 25) { commentDisplay.innerHTML = "【判定: シラフ鉄壁(推定)】<br>赤みはほぼゼロ！代謝能力か、まだエンジンがかかっていません。ママ、強いお酒を！"; } 
-                        else if (score < 60) { commentDisplay.innerHTML = "【判定: ほろよい(推定)】<br>血行が良い状態です。トークが弾むゴールデンタイム！美味しくお酒を飲めています。"; } 
+                        else if (score < 60) { commentDisplay.innerHTML = "【判定: ほろよい(推定)】<br>血行が良くなり一番トークが弾むゴールデンタイム！お酒を美味しく楽しく飲めているスマートな状態です。"; } 
                         else { commentDisplay.innerHTML = "【判定: 泥酔(推定)】<br>泥酔警報！しっかり毛細血管が拡張して仕上がっています！チェイサー（お水）を挟みましょう。"; }
                     }
                 } else {
                     // 【修正】VSモード：1枚の画像を2つのサンプリングエリアで解析
-                    const metricsLeftVS = analyzeSkinMetrics(imgLeft, 'prev-left'); // 矩形ターゲットに合わせて修正
-                    const metricsRightVS = analyzeFaceMetrics(imgLeft, 'prev-left'); // 1枚目を使用 verbatim
+                    // サンプリングエリアの座標・サイズ verbatim
+                    const metricsLeftVS = analyzeSkinMetricsVS(imgLeft, 40, 70, 70, 70); // 1人目
+                    const metricsRightVS = analyzeSkinMetricsVS(imgLeft, 40 + 70, 70, 70, 70); // 2人目 (xOffsetにwidthを加算)
                     
                     modeStat.innerText = "VS MODE (1枚画像)";
                     accWarn.style.display = 'none';
@@ -744,7 +774,7 @@
                     scoreDisplay.className = "result-vs-score";
 
                     // どちらがより赤いかの比率を算出 verbatim
-                    const diffVS = metricsLeftVS.rDensity - metricsRightVS.rDensity;
+                    const diffVS = metricsLeftVS - metricsRightVS;
                     redDelta.innerText = "N/A"; expStat.innerText = "N/A";
 
                     if (Math.abs(diffVS) < 0.03) {
@@ -755,8 +785,10 @@
                         commentDisplay.innerHTML = "【判定: 1人目の泥酔】<br>1枚の写真からサンプリングされた1人目の方が完全に仕上がっています！2人目の方は奢ってもらいましょう。";
                     } else {
                         scoreDisplay.innerText = "2人目の勝ち";
-                        commentDisplay.innerHTML = "【判定: 2人目の泥酔】<br>1枚の写真からサンプリングされた2人目の顔面が真っ赤に燃え上がっています！今日の主役はあなたです。優しく送ってあげて。";
+                        commentDisplay.innerHTML = "【判定: 2人目の泥酔】<br>1枚の写真からサンプリングされた2人目の顔面が真っ赤に燃え上がっています！今日のスナックの主役はあなたです。優しく送ってあげて。";
                     }
+                    // 解析結果を載せて写真を再描画 verbatim
+                    renderSourceWithOverlay(imgLeft, 'prev-left', {rDensity: metricsLeftVS, lumaVariance: 0});
                 }
                 if (modal) modal.style.display = 'block';
                 modal.scrollIntoView({ behavior: 'smooth' });
